@@ -759,8 +759,29 @@ body::before{
   background:linear-gradient(155deg,rgba(6,43,72,.36),rgba(4,38,64,.64)),
     url("assets/banner-header.png") 78% center/cover no-repeat;
 }
-.hero-banner img{height:auto}
-main{margin-top:clamp(12px,2vw,28px)}
+.hero-banner img{height:min(38vw,48vh,480px)}
+main{margin-top:-58px}
+.about{padding:20px 26px;gap:26px}
+.about-main p{margin-top:8px;line-height:1.42}
+.about-points{gap:9px}
+.point + .point{padding-top:9px}
+.about .section-title{font-size:clamp(1.55rem,2.4vw,2rem)}
+section[id="participar" aria-labelledby="questionarios"]{margin-top:24px;scroll-margin-top:12px}
+.survey-head .section-copy{margin-top:6px;max-width:76ch}
+.jump{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-top:12px;padding:9px 16px;border-radius:12px;
+  color:white;background:#075481;text-decoration:none;font-weight:700;
+}
+.jump:hover{background:#063c62}
+@media(max-width:920px){
+  .hero-banner img{height:auto}
+  main{margin-top:-16px}
+  .about{padding:18px;gap:16px}
+}
+@media(min-width:921px) and (max-height:650px){
+  .hero-banner img{height:320px}
+}
 .shell{width:min(1120px,92%)}
 .trust-item{padding:20px;border-radius:18px;background:rgba(255,255,255,.96)}
 .about,.survey-head,.links{
@@ -768,7 +789,7 @@ main{margin-top:clamp(12px,2vw,28px)}
   box-shadow:0 12px 36px #04234026;
   border-radius:22px;
 }
-.survey-head{padding:24px clamp(16px,3vw,36px)}
+.survey-head{padding:14px 18px;margin-bottom:16px;max-width:960px}
 .support-band{
   width:min(1220px,96%);margin-inline:auto;
   padding:clamp(24px,4vw,48px) 0;
@@ -852,6 +873,7 @@ footer{background:rgba(4,37,61,.9);color:white;padding:22px 0}
       e vão ajudar a apoiar o planeamento de futuras
       ações e respostas dirigidas aos jovens.
     </p>
+    <a class="jump" href="#participar">Ir para os questionários <span aria-hidden="true">↓</span></a>
 
   </div>
 
