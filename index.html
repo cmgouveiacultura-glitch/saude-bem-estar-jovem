@@ -783,35 +783,48 @@ a.phone{display:inline-block;margin:0;padding:5px 0;font-size:1.05rem;text-decor
 
 .support-band{background:rgba(235,246,250,.97)}
 .support-top{align-items:center}
-.help-list{display:grid;gap:16px;grid-auto-rows:1fr}
+.support-band{padding:28px 0}
+.support-top{margin-bottom:18px}
+.help-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
 .help-row{
   --accent:#91e2ff;
-  display:grid;grid-template-columns:1fr minmax(245px,29%);gap:30px;
-  align-items:center;padding:22px clamp(20px,3vw,34px);
-  border-radius:22px;color:white;
-  background:linear-gradient(112deg,#073858 48%,#104e6a);
-  border-left:5px solid var(--accent);
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:16px 12px 8px;min-width:0;min-height:218px;
+  background:linear-gradient(145deg,#073858,#104e6a);
+  border-top:4px solid var(--accent);border-radius:18px;color:white;
+  box-shadow:0 6px 15px #052f491a;
 }
 .help-row:nth-child(2){--accent:#ffbed4}
 .help-row:nth-child(3){--accent:#ffda90}
 .help-row:nth-child(4){--accent:#d2c5ff}
 .help-row:nth-child(5){--accent:#87f0dc}
-.help-row p{margin:6px 0;color:#e3f3ff;font-size:.95rem}
-.help-row .topic{display:flex;align-items:center;gap:9px;color:var(--accent);font-weight:750;margin:0 0 7px}
-.topic svg{font-size:1.45em}
-.help-row h3{margin:0;line-height:1.2;font-size:clamp(1.18rem,2vw,1.52rem);letter-spacing:-.02em}
-.help-row a{font-size:.89rem;font-weight:650;text-underline-offset:4px}
-.help-row a:focus-visible{outline:3px solid white;outline-offset:4px}
-.contact{display:grid;gap:5px;text-align:center;font-size:.86rem}
-.contact strong{font-size:1rem}
-.contact .phone{background:var(--accent);display:flex;align-items:center;justify-content:center;gap:9px;color:#052f49;font-size:1.18rem;padding:11px 6px;border-radius:12px;text-decoration:none}
-.contact .phone:hover{background:white}
-@media(max-width:920px){.support-top{align-items:flex-start}}
-@media(max-width:740px){
-  .help-list{grid-auto-rows:auto}
-  .help-row{grid-template-columns:1fr;gap:16px;padding:20px 16px}
-  .support-top{gap:14px}
+.help-row>.glyph{font-size:1.75rem;color:var(--accent)}
+.help-row h3{display:grid;align-items:center;margin:7px 0 3px;min-height:2.4em;font-size:1.02rem;line-height:1.2;text-wrap:balance}
+.help-row strong{font-size:.82rem;color:#d4eaf8;font-weight:600}
+.help-row .phone{
+  margin:10px 0 0;background:var(--accent);width:100%;display:flex;align-items:center;
+  justify-content:center;gap:6px;color:#052f49;font-size:1.04rem;padding:10px 2px;
+  border-radius:11px;text-decoration:none;min-height:44px;
 }
+.help-row .phone:hover{background:white}
+.help-row details{width:100%;font-size:.86rem;overflow-wrap:anywhere}
+.help-row summary{cursor:pointer;padding:10px 0;color:var(--accent);font-weight:700}
+.help-row details a,.help-row details span{display:block;margin:10px 0}
+.help-row :is(summary,a):focus-visible{outline:2px solid white;outline-offset:2px}
+@media(max-width:1050px){.help-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:920px){.support-top{align-items:flex-start;gap:10px}}
+@media(max-width:650px){
+ .help-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .support-band{padding:18px 0}
+ .help-row{padding:10px 5px 0;min-height:0;border-radius:14px}
+ .help-row>.glyph{font-size:1.35rem}
+ .help-row h3{font-size:.91rem;margin:4px 0}
+ .help-row strong{font-size:.74rem}
+ .help-row .phone{font-size:.9rem;margin-top:6px;gap:4px}
+ .help-row summary{padding:8px 0}
+}
+@media(max-width:365px){.help-row .phone .glyph{display:none}}
+@media(max-width:315px){.help-list{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -1157,10 +1170,15 @@ a.phone{display:inline-block;margin:0;padding:5px 0;font-size:1.05rem;text-decor
 
 <div class="help-list">
 <article class="help-row" aria-labelledby="ajuda0">
-  <div>
-    <p class="topic"><svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-4a8 8 0 1 1 11-8l2 5h-3v4h-5v3M8 10h6M11 7v6"/></svg> Saúde mental e bem-estar</p>
-    <h3 id="ajuda0">Precisas de falar sobre como te sentes?</h3>
+  <svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-4a8 8 0 1 1 11-8l2 5h-3v4h-5v3M8 10h6M11 7v6"/></svg>
+  <h3 id="ajuda0">Saúde mental e bem-estar</h3>
+  <strong>SNS 24</strong>
+  <a class="phone" href="tel:808242424" aria-label="Ligar para SNS 24, 808 24 24 24"><svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q5 18 3 8q-1-5 2-5Z"/></svg> 808 24 24 24</a>
+  <details>
+    <summary>Mais info</summary>
+    <p><b>Precisas de falar sobre como te sentes?</b></p>
     <p>O SNS 24 pode orientar-te e indicar onde procurar apoio.</p>
+    
     <a
     href="https://www.sns24.gov.pt/"
     target="_blank"
@@ -1168,18 +1186,18 @@ a.phone{display:inline-block;margin:0;padding:5px 0;font-size:1.05rem;text-decor
   >
     Ir para o SNS 24 <svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
   </a>
-  </div>
-  <div class="contact">
-    <strong>SNS 24</strong>
-    <a class="phone" href="tel:808242424" aria-label="Ligar para SNS 24, 808 24 24 24"><svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q5 18 3 8q-1-5 2-5Z"/></svg> Ligar 808 24 24 24</a>
-    
-  </div>
+  </details>
 </article>
 <article class="help-row" aria-labelledby="ajuda1">
-  <div>
-    <p class="topic"><svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3 12C-2 4 8 0 12 7c4-7 14-3 9 5z"/></svg> Saúde sexual e reprodutiva</p>
-    <h3 id="ajuda1">Tens dúvidas sobre sexualidade?</h3>
+  <svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3 12C-2 4 8 0 12 7c4-7 14-3 9 5z"/></svg>
+  <h3 id="ajuda1">Saúde sexual e reprodutiva</h3>
+  <strong>Sexualidade em Linha</strong>
+  <a class="phone" href="tel:800222003" aria-label="Ligar para Sexualidade em Linha, 800 222 003"><svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q5 18 3 8q-1-5 2-5Z"/></svg> 800 222 003</a>
+  <details>
+    <summary>Mais info</summary>
+    <p><b>Tens dúvidas sobre sexualidade?</b></p>
     <p>Podes esclarecer dúvidas sobre contraceção, relações e saúde sexual com a equipa do IPDJ.</p>
+    
     <a
     href="https://ipdj.gov.pt/sexualidade-em-linha"
     target="_blank"
@@ -1187,18 +1205,18 @@ a.phone{display:inline-block;margin:0;padding:5px 0;font-size:1.05rem;text-decor
   >
     Sexualidade em Linha <svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
   </a>
-  </div>
-  <div class="contact">
-    <strong>Sexualidade em Linha</strong>
-    <a class="phone" href="tel:800222003" aria-label="Ligar para Sexualidade em Linha, 800 222 003"><svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q5 18 3 8q-1-5 2-5Z"/></svg> Ligar 800 222 003</a>
-    
-  </div>
+  </details>
 </article>
 <article class="help-row" aria-labelledby="ajuda2">
-  <div>
-    <p class="topic"><svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 1 21h22zM12 10v4m0 3v.2"/></svg> Comportamentos aditivos</p>
-    <h3 id="ajuda2">Preocupa-te o consumo de álcool ou drogas?</h3>
+  <svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 1 21h22zM12 10v4m0 3v.2"/></svg>
+  <h3 id="ajuda2">Comportamentos aditivos</h3>
+  <strong>Linha 1414 do ICAD</strong>
+  <a class="phone" href="tel:1414" aria-label="Ligar para Linha 1414 do ICAD, 1414"><svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q5 18 3 8q-1-5 2-5Z"/></svg> 1414</a>
+  <details>
+    <summary>Mais info</summary>
+    <p><b>Preocupa-te o consumo de álcool ou drogas?</b></p>
     <p>Podes falar com a equipa do ICAD sobre os teus consumos ou os de alguém próximo. O apoio é gratuito, anónimo e confidencial.</p>
+    <span>Dias úteis, das 10h00 às 18h00</span><a href="mailto:1414@icad.min-saude.pt">1414@icad.min-saude.pt</a>
     <a
     href="https://www.icad.pt/ImageContent/Index/21?languageId=0"
     target="_blank"
@@ -1206,18 +1224,18 @@ a.phone{display:inline-block;margin:0;padding:5px 0;font-size:1.05rem;text-decor
   >
     Consultar o ICAD <svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
   </a>
-  </div>
-  <div class="contact">
-    <strong>Linha 1414 do ICAD</strong>
-    <a class="phone" href="tel:1414" aria-label="Ligar para Linha 1414 do ICAD, 1414"><svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q5 18 3 8q-1-5 2-5Z"/></svg> Ligar 1414</a>
-    <span>Dias úteis, das 10h00 às 18h00</span><a href="mailto:1414@icad.min-saude.pt">1414@icad.min-saude.pt</a>
-  </div>
+  </details>
 </article>
 <article class="help-row" aria-labelledby="ajuda3">
-  <div>
-    <p class="topic"><svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h13v10H8l-5 4zM10 17v1h6l5 4V8h-2"/></svg> Relações e violência</p>
-    <h3 id="ajuda3">Sentes que alguém te está a magoar ou a controlar?</h3>
+  <svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h13v10H8l-5 4zM10 17v1h6l5 4V8h-2"/></svg>
+  <h3 id="ajuda3">Relações e violência</h3>
+  <strong>APAV</strong>
+  <a class="phone" href="tel:116006" aria-label="Ligar para APAV, 116 006"><svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q5 18 3 8q-1-5 2-5Z"/></svg> 116 006</a>
+  <details>
+    <summary>Mais info</summary>
+    <p><b>Sentes que alguém te está a magoar ou a controlar?</b></p>
     <p>A APAV apoia vítimas de crime ou violência, familiares e amigos.</p>
+    
     <a
     href="https://apav.pt/linha-de-apoio-a-vitima-116-006"
     target="_blank"
@@ -1225,18 +1243,18 @@ a.phone{display:inline-block;margin:0;padding:5px 0;font-size:1.05rem;text-decor
   >
     Linha de Apoio à Vítima <svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
   </a>
-  </div>
-  <div class="contact">
-    <strong>APAV</strong>
-    <a class="phone" href="tel:116006" aria-label="Ligar para APAV, 116 006"><svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q5 18 3 8q-1-5 2-5Z"/></svg> Ligar 116 006</a>
-    
-  </div>
+  </details>
 </article>
 <article class="help-row" aria-labelledby="jogo">
-  <div>
-    <p class="topic"><svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM9 12l2 2 4-5"/></svg> Jogo e apostas</p>
-    <h3 id="jogo">Está a ser difícil parar de apostar?</h3>
+  <svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM9 12l2 2 4-5"/></svg>
+  <h3 id="jogo">Jogo e apostas</h3>
+  <strong>Linha 1414 do ICAD</strong>
+  <a class="phone" href="tel:1414" aria-label="Ligar para Linha 1414 do ICAD, 1414"><svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q5 18 3 8q-1-5 2-5Z"/></svg> 1414</a>
+  <details>
+    <summary>Mais info</summary>
+    <p><b>Está a ser difícil parar de apostar?</b></p>
     <p>Se o jogo te preocupa ou queres ajudar alguém, podes falar com a equipa do ICAD. O apoio é gratuito, anónimo e confidencial.</p>
+    <span>Dias úteis, das 10h00 às 18h00</span><a href="mailto:1414@icad.min-saude.pt">1414@icad.min-saude.pt</a>
     <a
     href="https://www.srij.turismodeportugal.pt/pt/sos-jogadores/servicos-de-apoio-ao-jogador"
     target="_blank"
@@ -1244,12 +1262,7 @@ a.phone{display:inline-block;margin:0;padding:5px 0;font-size:1.05rem;text-decor
   >
     Apoio ao jogador <svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
   </a>
-  </div>
-  <div class="contact">
-    <strong>Linha 1414 do ICAD</strong>
-    <a class="phone" href="tel:1414" aria-label="Ligar para Linha 1414 do ICAD, 1414"><svg class="glyph" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q5 18 3 8q-1-5 2-5Z"/></svg> Ligar 1414</a>
-    <span>Dias úteis, das 10h00 às 18h00</span><a href="mailto:1414@icad.min-saude.pt">1414@icad.min-saude.pt</a>
-  </div>
+  </details>
 </article>
 </div>
 </div>
